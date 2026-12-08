@@ -1,59 +1,119 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Classifieds Board
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+A classifieds marketplace (think OLX / Avito) built with **Laravel 13**: users post adverts with photos and category-specific fields, moderators approve them, buyers search with **Elasticsearch** and message sellers directly. Everything the website does is also available through a documented **REST API** for a mobile app.
 
-## About Laravel
+![PHP](https://img.shields.io/badge/PHP-8.3+-777BB4?logo=php&logoColor=white)
+![Laravel](https://img.shields.io/badge/Laravel-13-FF2D20?logo=laravel&logoColor=white)
+![Elasticsearch](https://img.shields.io/badge/Elasticsearch-8-005571?logo=elasticsearch&logoColor=white)
+![Tests](https://img.shields.io/badge/tests-206%20passing-2ea44f)
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+## Highlights
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+- **Full advert lifecycle**: draft → moderation → active → closed, with reject reasons and automatic expiry by a scheduled command
+- **Dynamic attributes per category**: a car category asks for mileage and year, a flat asks for rooms; values are validated and searchable
+- **Elasticsearch search**: full-text, filter by category tree, region tree, price range and attribute values, sort by price; the index stays in sync through events and queued jobs
+- **Two front doors**: a Blade website (Breeze + Tailwind + Alpine) and a token-based REST API (Sanctum) with **Swagger / OpenAPI docs**
+- **Messaging**: buyers start a dialog from an advert and chat with the seller
+- **Paid-style banners**: users create banners, moderators approve them, clicks are tracked
+- **Support tickets** between users and admins
+- **Favorites, static pages, breadcrumbs** and notifications (mail, database and SMS)
+- **Social login** with Google, GitHub and Facebook (Socialite), plus **phone verification by SMS code**
+- **206 feature tests** (Pest) covering web, API, policies, commands and notifications
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+## Roles
 
-## Learning Laravel
+| Role | Can do |
+|---|---|
+| **User** | Post and edit adverts, upload photos, fill attributes, send to moderation, chat with sellers, save favorites, create banners, open tickets |
+| **Moderator** | Approve or reject adverts and banners, manage categories, answer tickets, edit static pages |
+| **Admin** | Everything above, plus users (activate / suspend) and regions |
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+Access is enforced with middleware and policies (`AdvertPolicy`, `BannerPolicy`, `DialogPolicy`, `PhotoPolicy`, `TicketPolicy`), so a user can never touch someone else's advert, photo or conversation through the website or the API.
 
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+## How search stays in sync
 
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
-
-## Agentic Development
-
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
-
-```bash
-composer require laravel/boost --dev
-
-php artisan boost:install
+```mermaid
+flowchart LR
+    A[Advert saved / moderated / closed] --> E[AdvertWasChanged event]
+    E --> L[ReindexAdvertListener]
+    L --> Q[(Queue)]
+    Q --> J[ReindexAdvertJob]
+    J --> ES[(Elasticsearch)]
+    S[Search page / API] --> ES
 ```
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+Only active adverts are indexed. Categories and regions are trees, so an advert in *Cars › Sedans* in *Tashkent › Chilanzar* is also found when searching the parent category or region.
 
-## Contributing
+## Tech stack
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+| Area | Tools |
+|---|---|
+| Backend | PHP 8.3+, Laravel 13, Eloquent, events & queued jobs, scheduler |
+| Search | Elasticsearch 8 (official PHP client) |
+| API | Laravel Sanctum, API Resources, L5-Swagger (OpenAPI) |
+| Auth | Laravel Breeze, Socialite (Google, GitHub, Facebook), SMS phone verification |
+| Frontend | Blade, Tailwind CSS, Alpine.js, Vite |
+| Database | MySQL (Docker) / SQLite (local & tests) |
+| Testing | Pest 4 |
+| DevOps | Docker Compose (app, queue worker, MySQL, Elasticsearch, Nginx, phpMyAdmin) |
 
-## Code of Conduct
+## Getting started
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+### With Docker
 
-## Security Vulnerabilities
+```bash
+cp .env.example .env
+docker compose up -d
+docker compose exec app composer install
+docker compose exec app php artisan key:generate
+docker compose exec app php artisan migrate --seed
+docker compose exec app php artisan elasticsearch:init
+docker compose exec app php artisan search:reindex
+```
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+### Without Docker
 
-## License
+You need PHP 8.3+, Composer, Node.js and a running Elasticsearch 8 on `localhost:9200`.
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+```bash
+composer install && npm install
+cp .env.example .env
+php artisan key:generate
+php artisan migrate --seed
+php artisan elasticsearch:init
+composer run dev        # server, queue worker, logs and Vite together
+```
 
+API documentation is served at `/api/documentation`.
+
+## Useful commands
+
+| Command | What it does |
+|---|---|
+| `php artisan elasticsearch:init` | Create the search indexes and mappings |
+| `php artisan search:reindex --clear` | Rebuild the advert index from the database |
+| `php artisan search:reindex-banners` | Rebuild the banner index |
+| `php artisan expire:adverts` | Close adverts past their expiry date (scheduled daily at 02:00) |
+| `php artisan expire:banners` | Close expired banners (scheduled daily at 02:00) |
+
+## Tests
+
+```bash
+php artisan test
+```
+
+The suite uses an in-memory SQLite database. Search tests talk to a real Elasticsearch, so start it first (`docker compose up -d elasticsearch`).
+
+## Project structure
+
+```
+app/
+├── Http/Controllers/
+│   ├── Admin/       moderation, categories, users, regions, tickets, pages
+│   ├── Cabinet/     the user's own adverts, banners, dialogs, favorites, tickets
+│   └── Api/         REST API mirroring the website
+├── Services/        AdvertService, BannerService, Search/, Sms/
+├── Events, Listeners, Jobs   search index synchronisation
+├── Policies/        ownership and role checks
+└── Notifications/   moderation results, SMS verification codes
+```
