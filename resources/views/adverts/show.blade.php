@@ -37,7 +37,7 @@
             </div>
 
             <div class="bg-white dark:bg-gray-800 shadow-sm sm:rounded-lg p-6">
-                <div class="text-2xl font-semibold mb-2">{{ $advert->price }}</div>
+                <div class="text-2xl font-semibold mb-2 text-gray-900 dark:text-gray-100">{{ $advert->formattedPrice() }}</div>
                 <div class="text-sm text-gray-500 mb-4">
                     {{ $advert->category->name }}
                     @if ($advert->region)
@@ -50,7 +50,7 @@
                     <dl class="mt-4 grid grid-cols-2 gap-2">
                         @foreach ($advert->values as $value)
                             <dt class="text-sm text-gray-500">{{ $value->attribute->name }}</dt>
-                            <dd class="text-sm">{{ $value->value }}</dd>
+                            <dd class="text-sm text-gray-900 dark:text-gray-100">{{ $value->value }}</dd>
                         @endforeach
                     </dl>
                 @endif

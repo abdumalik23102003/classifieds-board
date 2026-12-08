@@ -1,20 +1,127 @@
 {
     "openapi": "3.0.0",
     "info": {
-        "title": "Nine Lessons API",
+        "title": "Classifieds Board API",
         "version": "1.0.0"
     },
     "paths": {
-        "/api/adverts": {
-            "get": {
+        "/api/adverts/{advert}/photos": {
+            "post": {
                 "tags": [
                     "Adverts"
                 ],
-                "summary": "Get adverts",
-                "operationId": "62c006cd0c1cb2217aa4e25893df0953",
+                "summary": "Upload advert photos",
+                "operationId": "892545479aa0a709ee4da0c2c2c46cc5",
+                "parameters": [
+                    {
+                        "name": "advert",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "multipart/form-data": {
+                            "schema": {
+                                "properties": {
+                                    "photos": {
+                                        "type": "array",
+                                        "items": {
+                                            "type": "string",
+                                            "format": "binary"
+                                        }
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "201": {
+                        "description": "Photos uploaded successfully"
+                    },
+                    "403": {
+                        "description": "Unauthorized"
+                    }
+                }
+            }
+        },
+        "/api/adverts/{advert}/photos/{photo}": {
+            "delete": {
+                "tags": [
+                    "Adverts"
+                ],
+                "summary": "Delete advert photo",
+                "operationId": "5b06ced4548d12739937a9c7b99300c7",
+                "parameters": [
+                    {
+                        "name": "advert",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    },
+                    {
+                        "name": "photo",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "responses": {
+                    "204": {
+                        "description": "Photo deleted successfully"
+                    },
+                    "403": {
+                        "description": "Unauthorized"
+                    }
+                }
+            }
+        },
+        "/api/user": {
+            "put": {
+                "tags": [
+                    "Auth"
+                ],
+                "summary": "Update user profile",
+                "operationId": "8bf6dd32873b24d317426627afd80e50",
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "required": [
+                                    "name",
+                                    "email"
+                                ],
+                                "properties": {
+                                    "name": {
+                                        "type": "string"
+                                    },
+                                    "email": {
+                                        "type": "string",
+                                        "format": "email"
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
                 "responses": {
                     "200": {
-                        "description": "List of adverts"
+                        "description": "Profile updated successfully"
+                    },
+                    "422": {
+                        "description": "Validation error"
                     }
                 }
             }
@@ -24,6 +131,10 @@
         {
             "name": "Adverts",
             "description": "Adverts"
+        },
+        {
+            "name": "Auth",
+            "description": "Auth"
         }
     ]
 }

@@ -24,7 +24,7 @@
                                 @if ($advert->region)
                                     · {{ $advert->region->getAddress() }}
                                 @endif
-                                · {{ $advert->price }}
+                                · {{ $advert->formattedPrice() }}
                             </div>
                             <p class="text-sm text-gray-600 dark:text-gray-400 mt-2 whitespace-pre-line">{{ $advert->content }}</p>
                         </div>

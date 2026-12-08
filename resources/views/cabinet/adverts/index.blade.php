@@ -21,7 +21,7 @@
                                class="font-medium text-gray-900 dark:text-gray-100">
                                 {{ $advert->title }}
                             </a>
-                            <div class="text-sm text-gray-500">{{ $advert->status }} · {{ $advert->price }}</div>
+                            <div class="text-sm text-gray-500">{{ \App\Models\Advert::statusesList()[$advert->status] ?? $advert->status }} · {{ $advert->formattedPrice() }}</div>
                         </div>
                         <form method="POST" action="{{ route('cabinet.adverts.destroy', $advert) }}"
                               onsubmit="return confirm('O\'chirilsinmi?')">

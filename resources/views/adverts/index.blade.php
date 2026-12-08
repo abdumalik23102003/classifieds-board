@@ -61,7 +61,7 @@
                         @endif
                         <div class="p-3">
                             <div class="font-medium text-gray-900 dark:text-gray-100">{{ $advert->title }}</div>
-                            <div class="text-sm text-gray-500">{{ $advert->price }}</div>
+                            <div class="text-sm text-gray-500">{{ $advert->formattedPrice() }}</div>
                         </div>
                     </a>
                 @empty

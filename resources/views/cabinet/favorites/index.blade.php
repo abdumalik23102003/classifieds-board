@@ -24,7 +24,7 @@
                             <span class="font-medium text-gray-400">{{ $advert->title }}</span>
                             <span class="text-xs text-gray-400">({{ __('faol emas') }})</span>
                         @endif
-                        <div class="text-sm text-gray-500">{{ $advert->price }} · {{ $advert->category->name }}</div>
+                        <div class="text-sm text-gray-500">{{ $advert->formattedPrice() }} · {{ $advert->category->name }}</div>
                     </div>
 
                     <form method="POST" action="{{ route('cabinet.favorites.toggle', $advert) }}">

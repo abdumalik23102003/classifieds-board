@@ -97,6 +97,11 @@ class Advert extends Model
         return $this->status === self::STATUS_DRAFT;
     }
 
+    public function formattedPrice(): string
+    {
+        return number_format($this->price, 0, '', ' ')." so'm";
+    }
+
     public function isActive(): bool
     {
         return $this->status === self::STATUS_ACTIVE;
