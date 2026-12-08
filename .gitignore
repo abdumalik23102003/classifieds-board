@@ -28,3 +28,6 @@ Thumbs.db
 
 /.osp
 *.zip
+
+# Local SQLite database file
+/laravel
