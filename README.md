@@ -7,18 +7,34 @@ A classifieds marketplace (think OLX / Avito) built with **Laravel 13**: users p
 ![Elasticsearch](https://img.shields.io/badge/Elasticsearch-8-005571?logo=elasticsearch&logoColor=white)
 ![Tests](https://img.shields.io/badge/tests-206%20passing-2ea44f)
 
+![Adverts with search filters and a banner](docs/screenshots/adverts.png)
+
 ## Highlights
 
 - **Full advert lifecycle**: draft → moderation → active → closed, with reject reasons and automatic expiry by a scheduled command
 - **Dynamic attributes per category**: a car category asks for mileage and year, a flat asks for rooms; values are validated and searchable
 - **Elasticsearch search**: full-text, filter by category tree, region tree, price range and attribute values, sort by price; the index stays in sync through events and queued jobs
-- **Two front doors**: a Blade website (Breeze + Tailwind + Alpine) and a token-based REST API (Sanctum) with **Swagger / OpenAPI docs**
+- **Two front doors**: a Blade website (Breeze + Tailwind + Alpine) and a token-based REST API (Sanctum) with an OpenAPI / Swagger setup
 - **Messaging**: buyers start a dialog from an advert and chat with the seller
 - **Paid-style banners**: users create banners, moderators approve them, clicks are tracked
 - **Support tickets** between users and admins
 - **Favorites, static pages, breadcrumbs** and notifications (mail, database and SMS)
 - **Social login** with Google, GitHub and Facebook (Socialite), plus **phone verification by SMS code**
 - **206 feature tests** (Pest) covering web, API, policies, commands and notifications
+
+## Screenshots
+
+| Search across a category tree | Advert with category-specific fields |
+|---|---|
+| ![Filter by the parent category "Transport", sorted by price](docs/screenshots/filter.png) | ![Advert page with photos, price and attributes](docs/screenshots/advert.png) |
+| **Buyer ↔ seller chat** | **Moderation queue** |
+| ![Conversation between a buyer and a seller](docs/screenshots/chat.png) | ![Moderator approves or rejects adverts](docs/screenshots/moderation.png) |
+| **Seller's cabinet** | **Category tree (moderator)** |
+| ![The seller's own adverts with statuses](docs/screenshots/my-adverts.png) | ![Categories with parents](docs/screenshots/categories.png) |
+| **User management (admin)** | **Dark mode** |
+| ![Admin filters, suspends and edits users](docs/screenshots/users.png) | ![The adverts page in dark mode](docs/screenshots/adverts-dark.png) |
+
+Selecting the parent category *Transport* also finds adverts from *Yengil avtomobillar*, because the search index stores every ancestor of the advert's category.
 
 ## Roles
 
@@ -66,7 +82,7 @@ cp .env.example .env
 docker compose up -d
 docker compose exec app composer install
 docker compose exec app php artisan key:generate
-docker compose exec app php artisan migrate --seed
+docker compose exec app php artisan migrate --seed --seeder=DemoSeeder
 docker compose exec app php artisan elasticsearch:init
 docker compose exec app php artisan search:reindex
 ```
@@ -79,12 +95,23 @@ You need PHP 8.3+, Composer, Node.js and a running Elasticsearch 8 on `localhost
 composer install && npm install
 cp .env.example .env
 php artisan key:generate
-php artisan migrate --seed
+php artisan migrate --seed --seeder=DemoSeeder
 php artisan elasticsearch:init
+php artisan search:reindex
+php artisan storage:link
 composer run dev        # server, queue worker, logs and Vite together
 ```
 
-API documentation is served at `/api/documentation`.
+`DemoSeeder` fills the site with the data from the screenshots: categories with attributes, regions, 11 adverts, a chat, a banner and a support ticket. Every demo account uses the password `password`:
+
+| Role | Email |
+|---|---|
+| Admin | `admin@demo.test` |
+| Moderator | `moderator@demo.test` |
+| Seller | `seller@demo.test` |
+| Buyer | `buyer@demo.test` |
+
+Swagger UI is served at `/api/documentation` (`php artisan l5-swagger:generate` rebuilds it).
 
 ## Useful commands
 
