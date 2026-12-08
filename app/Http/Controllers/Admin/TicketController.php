@@ -51,6 +51,6 @@ class TicketController extends Controller
             return back()->with('error', $e->getMessage());
         }
 
-        return redirect()->route('admin.tickets.show', $ticket)->with('status', "Murojaat yopildi.");
+        return redirect()->route('admin.tickets.show', $ticket)->with('status', 'Murojaat yopildi.');
     }
 }

@@ -5,6 +5,7 @@ namespace App\Notifications;
 use App\Models\Advert;
 use Illuminate\Bus\Queueable;
 use Illuminate\Contracts\Queue\ShouldQueue;
+use Illuminate\Notifications\Messages\MailMessage;
 use Illuminate\Notifications\Notification;
 
 class AdvertModerationApprovedNotification extends Notification implements ShouldQueue
@@ -24,12 +25,12 @@ class AdvertModerationApprovedNotification extends Notification implements Shoul
 
     public function toMail(object $notifiable)
     {
-        return (new \Illuminate\Notifications\Messages\MailMessage)
+        return (new MailMessage)
             ->subject('Sizning e\'lon moderatsiyadan o\'tdi')
-            ->greeting('Assalomu alaikum ' . $notifiable->name . '!')
-            ->line('Sizning e\'lon "' . $this->advert->title . '" moderatsiyadan o\'tdi va faol holatiga o\'tkazildi.')
-            ->line('E\'lon qo\'yilish vaqti: ' . $this->advert->expires_at?->format('d.m.Y H:i'))
-            ->action('E\'loningni ko\'rish', url('/adverts/' . $this->advert->id))
+            ->greeting('Assalomu alaikum '.$notifiable->name.'!')
+            ->line('Sizning e\'lon "'.$this->advert->title.'" moderatsiyadan o\'tdi va faol holatiga o\'tkazildi.')
+            ->line('E\'lon qo\'yilish vaqti: '.$this->advert->expires_at?->format('d.m.Y H:i'))
+            ->action('E\'loningni ko\'rish', url('/adverts/'.$this->advert->id))
             ->line('Rahmat!');
     }
 

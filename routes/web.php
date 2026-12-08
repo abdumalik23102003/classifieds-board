@@ -1,12 +1,12 @@
 <?php
 
 use App\Http\Controllers\Admin\Adverts\CategoryController;
+use App\Http\Controllers\Admin\Adverts\ModerationController;
 use App\Http\Controllers\Admin\Banners\ModerationController as BannerModerationController;
 use App\Http\Controllers\Admin\PageController as AdminPageController;
 use App\Http\Controllers\Admin\RegionController;
 use App\Http\Controllers\Admin\TicketController as AdminTicketController;
 use App\Http\Controllers\Admin\UsersController;
-use App\Http\Controllers\Admin\Adverts\ModerationController;
 use App\Http\Controllers\Adverts\AdvertController as PublicAdvertController;
 use App\Http\Controllers\Auth\SocialAuthController;
 use App\Http\Controllers\BannerClickController;
@@ -104,4 +104,4 @@ Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(fun
     Route::post('users/{user}/unsuspend', [UsersController::class, 'unsuspend'])->name('users.unsuspend');
 });
 
-require __DIR__ . '/auth.php';
+require __DIR__.'/auth.php';

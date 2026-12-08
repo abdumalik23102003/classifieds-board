@@ -24,7 +24,7 @@ class BannerController extends Controller
     public function create(): View
     {
         return view('cabinet.banners.create', [
-            'banner' => new Banner(),
+            'banner' => new Banner,
             'categories' => Category::query()->orderBy('name')->get(),
             'regions' => Region::query()->orderBy('name')->get(),
         ]);
@@ -37,12 +37,12 @@ class BannerController extends Controller
         $data['status'] = Banner::STATUS_DRAFT;
 
         if ($request->hasFile('file')) {
-            $data['file'] = $request->file('file')->store('banners/' . now()->format('y/m/d'), 'public');
+            $data['file'] = $request->file('file')->store('banners/'.now()->format('y/m/d'), 'public');
         }
 
         $banner = Banner::query()->create($data);
 
-        return redirect()->route('cabinet.banners.edit', $banner)->with('status', "Banner yaratildi.");
+        return redirect()->route('cabinet.banners.edit', $banner)->with('status', 'Banner yaratildi.');
     }
 
     public function edit(Banner $banner): View
@@ -66,12 +66,12 @@ class BannerController extends Controller
             if ($banner->file) {
                 Storage::disk('public')->delete($banner->file);
             }
-            $data['file'] = $request->file('file')->store('banners/' . now()->format('y/m/d'), 'public');
+            $data['file'] = $request->file('file')->store('banners/'.now()->format('y/m/d'), 'public');
         }
 
         $banner->update($data);
 
-        return redirect()->route('cabinet.banners.edit', $banner)->with('status', "Banner yangilandi.");
+        return redirect()->route('cabinet.banners.edit', $banner)->with('status', 'Banner yangilandi.');
     }
 
     public function destroy(Banner $banner): RedirectResponse
@@ -96,6 +96,6 @@ class BannerController extends Controller
             return back()->with('error', $e->getMessage());
         }
 
-        return redirect()->route('cabinet.banners.edit', $banner)->with('status', "Moderatsiyaga yuborildi.");
+        return redirect()->route('cabinet.banners.edit', $banner)->with('status', 'Moderatsiyaga yuborildi.');
     }
 }

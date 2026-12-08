@@ -44,7 +44,8 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::post('phone/request-verification', [AuthController::class, 'requestPhoneVerification'])->name('api.phone.request-verification');
     Route::post('phone/verify', [AuthController::class, 'verifyPhone'])->name('api.phone.verify');
 
-    Route::get('notifications', [NotificationController::class, 'index'])->name('api.notifications.index');    Route::post('notifications/{id}/read', [NotificationController::class, 'markAsRead'])->name('api.notifications.read');
+    Route::get('notifications', [NotificationController::class, 'index'])->name('api.notifications.index');
+    Route::post('notifications/{id}/read', [NotificationController::class, 'markAsRead'])->name('api.notifications.read');
     Route::post('notifications/read-all', [NotificationController::class, 'markAllAsRead'])->name('api.notifications.read-all');
 
     Route::get('cabinet/adverts', [AdvertController::class, 'myAdverts'])->name('api.cabinet.adverts.index');
@@ -53,7 +54,7 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::delete('adverts/{advert}', [AdvertController::class, 'destroy'])->name('api.adverts.destroy');
     Route::post('adverts/{advert}/send-to-moderation', [AdvertController::class, 'sendToModeration'])->name('api.adverts.send-to-moderation');
     Route::post('adverts/{advert}/close', [AdvertController::class, 'close'])->name('api.adverts.close');
-    
+
     Route::post('adverts/{advert}/photos', [AdvertPhotoController::class, 'store'])->name('api.adverts.photos.store');
     Route::delete('adverts/{advert}/photos/{photo}', [AdvertPhotoController::class, 'destroy'])->name('api.adverts.photos.destroy');
 

@@ -4,7 +4,6 @@ namespace App\Services;
 
 use App\Models\Network;
 use App\Models\User;
-use Exception;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Str;
@@ -74,6 +73,7 @@ class NetworkService
             ];
         });
     }
+
     public function unlinkNetwork(User $user, string $provider): void
     {
         $user->networks()

@@ -8,9 +8,8 @@ use Illuminate\Database\Eloquent\Factories\Factory;
 
 class DialogFactory extends Factory
 {
-
     /**
-     * @inheritDoc
+     * {@inheritDoc}
      */
     public function definition(): array
     {

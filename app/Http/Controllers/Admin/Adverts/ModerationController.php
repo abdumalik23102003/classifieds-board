@@ -17,10 +17,10 @@ class ModerationController extends Controller
     {
         return view('admin.moderation.index', [
             'adverts' => Advert::query()
-            ->onModeration()
-            ->with(['user', 'category', 'region'])
-            ->latest()
-            ->paginate(20),
+                ->onModeration()
+                ->with(['user', 'category', 'region'])
+                ->latest()
+                ->paginate(20),
         ]);
     }
 

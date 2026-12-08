@@ -20,7 +20,7 @@ class PageController extends Controller
     public function create(): View
     {
         return view('admin.pages.create', [
-            'page' => new Page(),
+            'page' => new Page,
         ]);
     }
 
@@ -47,6 +47,7 @@ class PageController extends Controller
         $data['show_in_menu'] = $request->boolean('show_in_menu');
 
         $page->update($data);
+
         return redirect()->route('admin.pages.index')->with('status', 'Page yangilandi.');
     }
 

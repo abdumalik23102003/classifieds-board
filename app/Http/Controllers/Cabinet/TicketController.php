@@ -36,7 +36,7 @@ class TicketController extends Controller
             'status' => Ticket::STATUS_OPEN,
         ]);
 
-        return redirect()->route('cabinet.tickets.show', $ticket)->with('status', "Murojaat yuborildi.");
+        return redirect()->route('cabinet.tickets.show', $ticket)->with('status', 'Murojaat yuborildi.');
     }
 
     public function show(Request $request, Ticket $ticket): View
@@ -71,6 +71,6 @@ class TicketController extends Controller
             return back()->with('error', $e->getMessage());
         }
 
-        return redirect()->route('cabinet.tickets.show', $ticket)->with('status', "Murojaat yopildi.");
+        return redirect()->route('cabinet.tickets.show', $ticket)->with('status', 'Murojaat yopildi.');
     }
 }

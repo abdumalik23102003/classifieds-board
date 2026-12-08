@@ -13,11 +13,11 @@ class SmsRuChannel
 
     public function send($notifiable, Notification $notification): void
     {
-        if (!method_exists($notification, 'toSms')) {
+        if (! method_exists($notification, 'toSms')) {
             return;
         }
 
-        if (!$notifiable->phone) {
+        if (! $notifiable->phone) {
             return;
         }
 

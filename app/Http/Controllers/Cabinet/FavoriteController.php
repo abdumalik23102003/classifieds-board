@@ -14,10 +14,10 @@ class FavoriteController extends Controller
     {
         return view('cabinet.favorites.index', [
             'adverts' => $request->user()
-            ->favoriteAdverts()
-            ->with(['category', 'region', 'photos'])
-            ->latest('favorite_adverts.created_at')
-            ->paginate(20),
+                ->favoriteAdverts()
+                ->with(['category', 'region', 'photos'])
+                ->latest('favorite_adverts.created_at')
+                ->paginate(20),
         ]);
     }
 

@@ -7,15 +7,17 @@ use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
-use Illuminate\Support\Facades\Storage;
 
 class Banner extends Model
 {
     use HasFactory;
 
     public const STATUS_DRAFT = 'draft';
+
     public const STATUS_MODERATION = 'moderation';
+
     public const STATUS_ACTIVE = 'active';
+
     public const STATUS_CLOSED = 'closed';
 
     protected $guarded = ['id'];
@@ -100,7 +102,7 @@ class Banner extends Model
 
     public function getFileUrl(): ?string
     {
-        return $this->file ? asset('storage/' . $this->file) : null;
+        return $this->file ? asset('storage/'.$this->file) : null;
     }
 
     public function user(): BelongsTo

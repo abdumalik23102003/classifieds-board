@@ -133,7 +133,7 @@ class AuthController extends Controller
         $user = $request->user();
         $verified = $user->verifyPhone($request->validated('code'));
 
-        if (!$verified) {
+        if (! $verified) {
             return response()->json(['message' => 'Invalid verification code'], 422);
         }
 
@@ -192,15 +192,16 @@ class AuthController extends Controller
             ],
         ]);
     }
+
     public function unlinkNetwork(string $provider, Request $request, NetworkService $networkService): JsonResponse
     {
-        if (!in_array($provider, self::VALID_PROVIDERS)) {
+        if (! in_array($provider, self::VALID_PROVIDERS)) {
             return response()->json(['message' => 'Invalid provider'], 400);
         }
 
         $user = $request->user();
 
-        if (!$networkService->hasNetwork($user, $provider)) {
+        if (! $networkService->hasNetwork($user, $provider)) {
             return response()->json(['message' => 'Network not linked'], 404);
         }
 

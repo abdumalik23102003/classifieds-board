@@ -21,7 +21,7 @@ class CategoryController extends Controller
     public function create(): View
     {
         return view('admin.categories.create', [
-            'category' => new Category(),
+            'category' => new Category,
             'tree' => Category::tree(),
         ]);
     }
@@ -30,7 +30,7 @@ class CategoryController extends Controller
     {
         Category::query()->create($request->validated());
 
-        return redirect()->route('admin.categories.index')->with('status', "Kategoriya qo`shildi!");
+        return redirect()->route('admin.categories.index')->with('status', 'Kategoriya qo`shildi!');
     }
 
     public function edit(Category $category): View
@@ -45,7 +45,7 @@ class CategoryController extends Controller
     {
         $category->update($request->validated());
 
-        return redirect()->route('admin.categories.index')->with('status', "Kategoriya yangilandi!");
+        return redirect()->route('admin.categories.index')->with('status', 'Kategoriya yangilandi!');
     }
 
     public function destroy(Category $category): RedirectResponse
@@ -53,7 +53,7 @@ class CategoryController extends Controller
         try {
             $category->delete();
         } catch (QueryException) {
-            return back()->with('error', "Bu Kategoriyada e`lonlar mavjud, avval ularni boshqa kategoriyaga ko`chiring");
+            return back()->with('error', 'Bu Kategoriyada e`lonlar mavjud, avval ularni boshqa kategoriyaga ko`chiring');
         }
 
         return redirect()->route('admin.categories.index')->with('status', "Kategoriya o'chirildi!");

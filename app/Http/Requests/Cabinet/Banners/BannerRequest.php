@@ -19,7 +19,7 @@ class BannerRequest extends FormRequest
             'category_id' => ['nullable', 'exists:categories,id'],
             'region_id' => ['nullable', 'exists:regions,id'],
             'format' => ['nullable', 'string', 'max:50'],
-            'file' => ['nullable', 'image', 'max:5000']
+            'file' => ['nullable', 'image', 'max:5000'],
         ];
     }
 }

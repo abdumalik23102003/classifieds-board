@@ -9,7 +9,7 @@ class ElasticsearchInit extends Command
 {
     protected $signature = 'elasticsearch:init';
 
-    protected $description = "Adverts uchun Elasticsearch indeksini (mapping bilan) yaratadi";
+    protected $description = 'Adverts uchun Elasticsearch indeksini (mapping bilan) yaratadi';
 
     public function handle(Client $client): int
     {

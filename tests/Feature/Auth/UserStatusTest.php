@@ -22,7 +22,7 @@ test('waiting user can be activated', function () {
 test('cannot activate non-waiting user', function () {
     $user = User::factory()->create(['status' => User::STATUS_ACTIVE]);
 
-    $this->expectException(\DomainException::class);
+    $this->expectException(DomainException::class);
     $user->activate();
 });
 
@@ -47,14 +47,14 @@ test('suspended user can be unsuspended', function () {
 test('cannot unsuspend non-suspended user', function () {
     $user = User::factory()->create(['status' => User::STATUS_ACTIVE]);
 
-    $this->expectException(\DomainException::class);
+    $this->expectException(DomainException::class);
     $user->unsuspend();
 });
 
 test('cannot suspend deleted user', function () {
     $user = User::factory()->create(['status' => User::STATUS_DELETED]);
 
-    $this->expectException(\DomainException::class);
+    $this->expectException(DomainException::class);
     $user->suspend();
 });
 

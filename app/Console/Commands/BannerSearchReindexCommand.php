@@ -8,6 +8,7 @@ use Illuminate\Console\Command;
 class BannerSearchReindexCommand extends Command
 {
     protected $signature = 'search:reindex-banners';
+
     protected $description = 'Reindex all active banners in Elasticsearch';
 
     public function handle(BannerIndexer $indexer): int

@@ -57,7 +57,7 @@ class AdvertPhotoController extends Controller
 
         $photos = [];
         foreach ($request->file('photos', []) as $file) {
-            $path = $file->store('adverts/' . now()->format('y/m/d'), 'public');
+            $path = $file->store('adverts/'.now()->format('y/m/d'), 'public');
 
             $photo = $advert->photos()->create(['file' => $path]);
             $photos[] = new PhotoResource($photo);

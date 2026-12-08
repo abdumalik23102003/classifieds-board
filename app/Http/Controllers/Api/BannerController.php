@@ -27,7 +27,7 @@ class BannerController extends Controller
         $data = $request->validated();
 
         if ($request->hasFile('file')) {
-            $data['file'] = $request->file('file')->store('banners/' . now()->format('y/m/d'), 'public');
+            $data['file'] = $request->file('file')->store('banners/'.now()->format('y/m/d'), 'public');
         }
 
         $banner = $service->create($request->user(), $data);
@@ -38,12 +38,12 @@ class BannerController extends Controller
     public function update(BannerRequest $request, Banner $banner, BannerService $service): BannerResource
     {
         $this->authorize('update', $banner);
-        
+
         $data = $request->validated();
-        
+
         if ($request->hasFile('file')) {
             Storage::disk('public')->delete($banner->file);
-            $data['file'] = $request->file('file')->store('banners/' . now()->format('y/m/d'), 'public');
+            $data['file'] = $request->file('file')->store('banners/'.now()->format('y/m/d'), 'public');
         }
 
         $banner = $service->update($banner, $data);
@@ -55,7 +55,7 @@ class BannerController extends Controller
     {
         $this->authorize('update', $banner);
         $service->delete($banner);
-        
+
         return response()->json(status: 204);
     }
 

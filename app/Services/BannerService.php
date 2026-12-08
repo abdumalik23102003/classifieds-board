@@ -20,6 +20,7 @@ class BannerService
             ]);
 
             BannerWasChanged::dispatch($banner, 'created');
+
             return $banner;
         });
     }
@@ -29,6 +30,7 @@ class BannerService
         return DB::transaction(function () use ($banner, $data) {
             $banner->update($data);
             BannerWasChanged::dispatch($banner, 'updated');
+
             return $banner;
         });
     }
@@ -38,6 +40,7 @@ class BannerService
         return DB::transaction(function () use ($banner) {
             $banner->sendToModeration();
             BannerWasChanged::dispatch($banner, 'updated');
+
             return $banner->fresh();
         });
     }
@@ -50,6 +53,7 @@ class BannerService
             }
 
             BannerWasChanged::dispatch($banner, 'deleted');
+
             return $banner->delete();
         });
     }

@@ -11,8 +11,8 @@ class CategoryController extends Controller
     public function index(): JsonResponse
     {
         return response()->json([
-                'data' => Category::tree(),
-            ]
+            'data' => Category::tree(),
+        ]
         );
     }
 }

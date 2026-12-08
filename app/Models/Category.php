@@ -10,14 +10,15 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Category extends Model
 {
-
     use HasFactory;
+
     public $timestamps = false;
+
     protected $fillable = ['name', 'slug', 'parent_id'];
 
     public function getPath(): string
     {
-        return ($this->parent ? $this->parent->getPath() . '/' : '') . $this->slug;
+        return ($this->parent ? $this->parent->getPath().'/' : '').$this->slug;
     }
 
     public function parent(): BelongsTo
@@ -38,6 +39,7 @@ class Category extends Model
     public function allAttributes(): array
     {
         $parentAttrs = $this->parent ? $this->parent->allAttributes() : [];
+
         return [...$parentAttrs, ...$this->attributes()->orderBy('sort')->get()->all()];
     }
 
@@ -61,6 +63,7 @@ class Category extends Model
             }
         };
         $collect($this);
+
         return $descendants;
     }
 
@@ -74,11 +77,12 @@ class Category extends Model
         $result = [];
         $build = function (?int $parentId, int $depth) use (&$result, &$build) {
             foreach (self::where('parent_id', $parentId)->orderBy('name')->get() as $category) {
-                $result[] = ['id' => $category->id, 'name' => str_repeat('- ', $depth) . $category->name];
+                $result[] = ['id' => $category->id, 'name' => str_repeat('- ', $depth).$category->name];
                 $build($category->id, $depth + 1);
             }
         };
         $build(null, 0);
+
         return $result;
     }
 }

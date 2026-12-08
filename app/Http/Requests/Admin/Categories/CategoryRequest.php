@@ -29,7 +29,7 @@ class CategoryRequest extends FormRequest
                 Rule::unique('categories', 'slug')->where('parent_id', $parentId)->ignore($categoryId),
             ],
             'parent_id' => [
-                'nullable', 'integer', Rule::exists('categories', 'id')
+                'nullable', 'integer', Rule::exists('categories', 'id'),
             ],
         ];
     }
@@ -40,7 +40,7 @@ class CategoryRequest extends FormRequest
             $categoryId = $this->route('category')?->id;
             $parentId = $this->integer('parent_id') ?: null;
 
-            if (!$categoryId || !$parentId) {
+            if (! $categoryId || ! $parentId) {
                 return;
             }
 
@@ -51,7 +51,7 @@ class CategoryRequest extends FormRequest
             }
 
             if (in_array($parentId, $this->descendantIds($categoryId), true)) {
-                $validator->errors()->add('parent_id', "Kategoriya o`z farzand kategoriyasiga ko`chirilishi mumkin emas.");
+                $validator->errors()->add('parent_id', 'Kategoriya o`z farzand kategoriyasiga ko`chirilishi mumkin emas.');
             }
         });
     }
@@ -68,6 +68,7 @@ class CategoryRequest extends FormRequest
         };
 
         $collect($categoryId);
+
         return $ids;
     }
 }

@@ -43,13 +43,13 @@ class RegionRequest extends FormRequest
             }
 
             if ($parentId === $regionId) {
-                $validator->errors()->add('parent_id', "Hudud o`zining ota-hududi bo`la olmaydi.");
+                $validator->errors()->add('parent_id', 'Hudud o`zining ota-hududi bo`la olmaydi.');
 
                 return;
             }
 
             if (in_array($parentId, $this->descendantIds($regionId), true)) {
-                $validator->errors()->add('parent_id', "Hudud o`z farzand hududiga ko`chirilishi mumkin emas.");
+                $validator->errors()->add('parent_id', 'Hudud o`z farzand hududiga ko`chirilishi mumkin emas.');
             }
         });
     }
@@ -66,6 +66,7 @@ class RegionRequest extends FormRequest
         };
 
         $collect($regionId);
+
         return $ids;
     }
 }

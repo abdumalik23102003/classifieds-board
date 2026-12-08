@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Auth;
 use App\Http\Controllers\Controller;
 use App\Services\NetworkService;
 use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\Response;
 use Illuminate\Support\Facades\Auth;
 use Laravel\Socialite\Facades\Socialite;
 
@@ -12,7 +13,7 @@ class SocialAuthController extends Controller
 {
     private const VALID_PROVIDERS = ['google', 'facebook', 'github'];
 
-    public function redirect(string $provider): RedirectResponse|\Illuminate\Http\Response
+    public function redirect(string $provider): RedirectResponse|Response
     {
         if (! in_array($provider, self::VALID_PROVIDERS, true)) {
             abort(404);

@@ -13,7 +13,9 @@ class Ticket extends Model
     use HasFactory;
 
     public const STATUS_OPEN = 'open';
+
     public const STATUS_ANSWERED = 'answered';
+
     public const STATUS_CLOSED = 'closed';
 
     protected $guarded = ['id'];

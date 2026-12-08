@@ -3,10 +3,11 @@
 use App\Models\Network;
 use App\Models\User;
 use App\Services\NetworkService;
+use Illuminate\Support\Str;
 use Laravel\Sanctum\Sanctum;
 
 test('new user via social login creates account in wait status', function () {
-    $mockUser = \Mockery::mock(\Laravel\Socialite\Contracts\User::class);
+    $mockUser = Mockery::mock(Laravel\Socialite\Contracts\User::class);
     $mockUser->shouldReceive('getId')->andReturn('google-12345');
     $mockUser->shouldReceive('getEmail')->andReturn('newuser@example.com');
     $mockUser->shouldReceive('getName')->andReturn('New User');
@@ -24,7 +25,7 @@ test('new user via social login creates account in wait status', function () {
 test('existing user via social login returns token', function () {
     $existingUser = User::factory()->create(['email' => 'existing@example.com']);
 
-    $mockUser = \Mockery::mock(\Laravel\Socialite\Contracts\User::class);
+    $mockUser = Mockery::mock(Laravel\Socialite\Contracts\User::class);
     $mockUser->shouldReceive('getId')->andReturn('google-54321');
     $mockUser->shouldReceive('getEmail')->andReturn('existing@example.com');
     $mockUser->shouldReceive('getName')->andReturn('Existing User');
@@ -39,7 +40,7 @@ test('existing user via social login returns token', function () {
 });
 
 test('social network is linked to user', function () {
-    $mockUser = \Mockery::mock(\Laravel\Socialite\Contracts\User::class);
+    $mockUser = Mockery::mock(Laravel\Socialite\Contracts\User::class);
     $mockUser->shouldReceive('getId')->andReturn('google-99999');
     $mockUser->shouldReceive('getEmail')->andReturn('test@example.com');
     $mockUser->shouldReceive('getName')->andReturn('Test User');
@@ -54,14 +55,14 @@ test('social network is linked to user', function () {
 });
 
 test('same social account found on second call', function () {
-    $socialId = 'google-' . \Illuminate\Support\Str::random(10);
-    $mockUser1 = \Mockery::mock(\Laravel\Socialite\Contracts\User::class);
+    $socialId = 'google-'.Str::random(10);
+    $mockUser1 = Mockery::mock(Laravel\Socialite\Contracts\User::class);
     $mockUser1->shouldReceive('getId')->andReturn($socialId);
     $mockUser1->shouldReceive('getEmail')->andReturn('duplicate@example.com');
     $mockUser1->shouldReceive('getName')->andReturn('Test User');
     $mockUser1->shouldReceive('getAvatar')->andReturn('https://example.com/avatar.jpg');
 
-    $mockUser2 = \Mockery::mock(\Laravel\Socialite\Contracts\User::class);
+    $mockUser2 = Mockery::mock(Laravel\Socialite\Contracts\User::class);
     $mockUser2->shouldReceive('getId')->andReturn($socialId);
     $mockUser2->shouldReceive('getEmail')->andReturn('duplicate@example.com');
     $mockUser2->shouldReceive('getName')->andReturn('Test User');

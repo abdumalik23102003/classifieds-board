@@ -20,7 +20,7 @@ class PhotoFactory extends Factory
     {
         return [
             'advert_id' => Advert::factory(),
-            'file' => 'adverts/test/' . fake()->uuid . '.jpg',
+            'file' => 'adverts/test/'.fake()->uuid.'.jpg',
         ];
     }
 }

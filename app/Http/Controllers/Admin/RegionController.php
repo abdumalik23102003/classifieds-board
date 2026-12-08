@@ -21,7 +21,7 @@ class RegionController extends Controller
     public function create(): View
     {
         return view('admin.regions.create', [
-            'region' => new Region(),
+            'region' => new Region,
             'tree' => Region::tree(),
         ]);
     }
@@ -30,7 +30,7 @@ class RegionController extends Controller
     {
         Region::query()->create($request->validated());
 
-        return redirect()->route('admin.regions.index')->with('status', "Hudud qo`shildi");
+        return redirect()->route('admin.regions.index')->with('status', 'Hudud qo`shildi');
     }
 
     public function edit(Region $region): View
@@ -45,7 +45,7 @@ class RegionController extends Controller
     {
         $region->update($request->validated());
 
-        return redirect()->route('admin.regions.index')->with('status', "Hudud yangilandi.");
+        return redirect()->route('admin.regions.index')->with('status', 'Hudud yangilandi.');
     }
 
     public function destroy(Region $region): RedirectResponse
@@ -53,7 +53,7 @@ class RegionController extends Controller
         try {
             $region->delete();
         } catch (QueryException) {
-            return back()->with('error', "Bu hududda e`lonlar mavjud, avval ularni boshqa hududga ko`chiring.");
+            return back()->with('error', 'Bu hududda e`lonlar mavjud, avval ularni boshqa hududga ko`chiring.');
         }
 
         return redirect()->route('admin.regions.index')->with('status', "Hudud o'chirildi!");

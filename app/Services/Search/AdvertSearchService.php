@@ -112,7 +112,7 @@ class AdvertSearchService
         $items = Advert::with(['category', 'region', 'photos', 'values.attribute'])
             ->whereIn('id', $ids)
             ->get()
-            ->sortBy(fn($item) => array_search($item->id, $ids));
+            ->sortBy(fn ($item) => array_search($item->id, $ids));
 
         return new Paginator($items->values(), $total, $perPage, $page, [
             'path' => $request->url(),

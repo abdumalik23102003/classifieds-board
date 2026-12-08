@@ -20,7 +20,7 @@ class BannerFactory extends Factory
             'name' => fake()->words(3, true),
             'url' => fake()->url(),
             'format' => '728x90',
-            'file' => 'banners/test/' . fake()->uuid() . '.jpg',
+            'file' => 'banners/test/'.fake()->uuid().'.jpg',
             'status' => Banner::STATUS_DRAFT,
         ];
     }

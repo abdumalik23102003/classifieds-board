@@ -27,7 +27,7 @@ class ModerationController extends Controller
             return back()->with('error', $e->getMessage());
         }
 
-        return redirect()->route('admin.banners.moderation.index')->with('status', "Banner faollashtirildi.");
+        return redirect()->route('admin.banners.moderation.index')->with('status', 'Banner faollashtirildi.');
     }
 
     public function reject(RejectBannerRequest $request, Banner $banner): RedirectResponse
@@ -38,6 +38,6 @@ class ModerationController extends Controller
             return back()->with('error', $e->getMessage());
         }
 
-        return redirect()->route('admin.banners.moderation.index')->with('status', "Banner rad etildi.");
+        return redirect()->route('admin.banners.moderation.index')->with('status', 'Banner rad etildi.');
     }
 }

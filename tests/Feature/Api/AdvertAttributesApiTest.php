@@ -29,7 +29,7 @@ test('advert with multiple attribute values', function () {
     $attr2 = Attribute::factory()->for($category)->create(['name' => 'Model']);
     $user = User::factory()->create();
     $advert = Advert::factory()->for($user)->for($category)->create(['status' => Advert::STATUS_ACTIVE]);
-    
+
     $advert->values()->createMany([
         ['attribute_id' => $attr1->id, 'value' => 'Samsung'],
         ['attribute_id' => $attr2->id, 'value' => 'Galaxy S24'],

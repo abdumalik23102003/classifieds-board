@@ -19,6 +19,7 @@ class RegionFactory extends Factory
     public function definition(): array
     {
         $name = $this->faker->unique()->city();
+
         return [
             'name' => $name,
             'slug' => Str::slug($name),

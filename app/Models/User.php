@@ -23,12 +23,17 @@ class User extends Authenticatable
     use HasApiTokens, HasFactory, Notifiable;
 
     public const ROLE_USER = 'user';
+
     public const ROLE_MODERATOR = 'moderator';
+
     public const ROLE_ADMIN = 'admin';
 
     public const STATUS_WAIT = 'wait';
+
     public const STATUS_ACTIVE = 'active';
+
     public const STATUS_SUSPENDED = 'suspended';
+
     public const STATUS_DELETED = 'deleted';
 
     public static function rolesList(): array
@@ -146,6 +151,7 @@ class User extends Authenticatable
         $this->update([
             'phone_verification_token' => $token,
         ]);
+
         return $token;
     }
 
@@ -156,8 +162,10 @@ class User extends Authenticatable
                 'phone_verified_at' => now(),
                 'phone_verification_token' => null,
             ]);
+
             return true;
         }
+
         return false;
     }
 

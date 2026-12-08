@@ -3,8 +3,8 @@
 namespace App\Http\Requests\Admin\Pages;
 
 use Illuminate\Foundation\Http\FormRequest;
-use Illuminate\Validation\Rule;
 use Illuminate\Support\Str;
+use Illuminate\Validation\Rule;
 
 class PageRequest extends FormRequest
 {
@@ -17,11 +17,11 @@ class PageRequest extends FormRequest
     {
         $data = [];
 
-        if (!$this->filled('menu_title')) {
+        if (! $this->filled('menu_title')) {
             $data['menu_title'] = $this->input('title');
         }
 
-        if (!$this->filled('slug')) {
+        if (! $this->filled('slug')) {
             $data['slug'] = Str::slug($this->input('title'));
         }
 

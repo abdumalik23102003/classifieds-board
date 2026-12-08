@@ -48,6 +48,4 @@ class AdvertFactory extends Factory
             'expires_at' => now()->addDay(),
         ]);
     }
-
-
 }

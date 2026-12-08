@@ -12,19 +12,20 @@ use App\Services\Search\AdvertSearchService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\AnonymousResourceCollection;
-use OpenApi\Attributes as OA;
 
 class AdvertController extends Controller
 {
     public function index(SearchRequest $request, AdvertSearchService $service): AnonymousResourceCollection
     {
         $adverts = $service->search($request);
+
         return AdvertResource::collection($adverts);
     }
 
     public function show(Advert $advert): AdvertResource
     {
         $this->authorize('view', $advert);
+
         return new AdvertResource($advert->load(['category', 'region', 'photos', 'values.attribute']));
     }
 

@@ -13,7 +13,9 @@ class Dialog extends Model
     use HasFactory;
 
     protected $table = 'advert_dialogs';
+
     protected $guarded = ['id'];
+
     protected $casts = [
         'advert_id' => 'integer',
         'user_id' => 'integer',
@@ -21,6 +23,7 @@ class Dialog extends Model
         'user_new_messages' => 'integer',
         'client_new_messages' => 'integer',
     ];
+
     public function isOwner(int $userId): bool
     {
         return $this->user_id === $userId;
@@ -34,7 +37,7 @@ class Dialog extends Model
     public function addMessage(int $authorId, string $message): void
     {
         if (! $this->isParticipant($authorId)) {
-            throw new \DomainException("Siz bu suhbat ishtirokchisi emassiz.");
+            throw new \DomainException('Siz bu suhbat ishtirokchisi emassiz.');
         }
 
         $this->messages()->create([

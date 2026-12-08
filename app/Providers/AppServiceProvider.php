@@ -52,7 +52,7 @@ class AppServiceProvider extends ServiceProvider
 
         // Register SMS notification channel (fallback)
         Notification::extend('sms-mock', function ($app) {
-            return new SmsChannel();
+            return new SmsChannel;
         });
 
         Gate::policy(Photo::class, PhotoPolicy::class);

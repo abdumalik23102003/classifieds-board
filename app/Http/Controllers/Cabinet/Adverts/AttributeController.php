@@ -21,6 +21,6 @@ class AttributeController extends Controller
 
         return redirect()
             ->route('cabinet.adverts.edit', $advert)
-            ->with('status', "Xususiyatlar saqlandi");
+            ->with('status', 'Xususiyatlar saqlandi');
     }
 }

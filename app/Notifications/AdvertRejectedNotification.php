@@ -5,6 +5,7 @@ namespace App\Notifications;
 use App\Models\Advert;
 use Illuminate\Bus\Queueable;
 use Illuminate\Contracts\Queue\ShouldQueue;
+use Illuminate\Notifications\Messages\MailMessage;
 use Illuminate\Notifications\Notification;
 
 class AdvertRejectedNotification extends Notification implements ShouldQueue
@@ -25,12 +26,12 @@ class AdvertRejectedNotification extends Notification implements ShouldQueue
 
     public function toMail(object $notifiable)
     {
-        return (new \Illuminate\Notifications\Messages\MailMessage)
+        return (new MailMessage)
             ->subject('Sizning e\'lon rad etildi')
-            ->greeting('Assalomu alaikum ' . $notifiable->name . '!')
-            ->line('Sizning e\'lon "' . $this->advert->title . '" rad etildi.')
-            ->line('Sababi: ' . $this->reason)
-            ->action('E\'loningni qayta tahrirlab yuborish', url('/adverts/' . $this->advert->id . '/edit'))
+            ->greeting('Assalomu alaikum '.$notifiable->name.'!')
+            ->line('Sizning e\'lon "'.$this->advert->title.'" rad etildi.')
+            ->line('Sababi: '.$this->reason)
+            ->action('E\'loningni qayta tahrirlab yuborish', url('/adverts/'.$this->advert->id.'/edit'))
             ->line('Rahmat!');
     }
 
@@ -39,7 +40,7 @@ class AdvertRejectedNotification extends Notification implements ShouldQueue
         return [
             'advert_id' => $this->advert->id,
             'advert_title' => $this->advert->title,
-            'message' => 'E\'loningiz rad etildi: ' . $this->reason,
+            'message' => 'E\'loningiz rad etildi: '.$this->reason,
         ];
     }
 }

@@ -3,12 +3,14 @@
 use App\Models\Advert;
 use App\Models\User;
 use App\Notifications\AdvertRejectedNotification;
+use Illuminate\Notifications\DatabaseNotification;
 use Illuminate\Support\Facades\Notification;
+use Illuminate\Support\Str;
 use Laravel\Sanctum\Sanctum;
 
 test('user can list their notifications', function () {
     Notification::fake();
-    
+
     $user = User::factory()->create();
     $user->notify(new AdvertRejectedNotification(
         Advert::factory()->create(),
@@ -16,8 +18,8 @@ test('user can list their notifications', function () {
     ));
 
     // Create notification manually for testing
-    \Illuminate\Notifications\DatabaseNotification::create([
-        'id' => \Illuminate\Support\Str::uuid(),
+    DatabaseNotification::create([
+        'id' => Str::uuid(),
         'notifiable_id' => $user->id,
         'notifiable_type' => User::class,
         'type' => AdvertRejectedNotification::class,
@@ -35,8 +37,8 @@ test('user can list their notifications', function () {
 test('user can mark notification as read', function () {
     $user = User::factory()->create();
 
-    $notification = \Illuminate\Notifications\DatabaseNotification::create([
-        'id' => \Illuminate\Support\Str::uuid(),
+    $notification = DatabaseNotification::create([
+        'id' => Str::uuid(),
         'notifiable_id' => $user->id,
         'notifiable_type' => User::class,
         'type' => AdvertRejectedNotification::class,
@@ -57,16 +59,16 @@ test('user can mark notification as read', function () {
 test('user can mark all notifications as read', function () {
     $user = User::factory()->create();
 
-    \Illuminate\Notifications\DatabaseNotification::create([
-        'id' => \Illuminate\Support\Str::uuid(),
+    DatabaseNotification::create([
+        'id' => Str::uuid(),
         'notifiable_id' => $user->id,
         'notifiable_type' => User::class,
         'type' => AdvertRejectedNotification::class,
         'data' => json_encode(['reason' => 'Reason 1']),
     ]);
 
-    \Illuminate\Notifications\DatabaseNotification::create([
-        'id' => \Illuminate\Support\Str::uuid(),
+    DatabaseNotification::create([
+        'id' => Str::uuid(),
         'notifiable_id' => $user->id,
         'notifiable_type' => User::class,
         'type' => AdvertRejectedNotification::class,

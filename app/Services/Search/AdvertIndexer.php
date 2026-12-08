@@ -18,7 +18,7 @@ class AdvertIndexer
             'index' => 'adverts',
             'conflicts' => 'proceed',
             'body' => [
-                'query' => ['match_all' => new \stdClass()],
+                'query' => ['match_all' => new \stdClass],
             ],
         ]);
     }

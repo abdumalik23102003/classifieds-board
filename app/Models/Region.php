@@ -6,21 +6,22 @@ use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
-
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Region extends Model
 {
-
     use HasFactory;
+
     protected $fillable = ['name', 'slug', 'parent_id'];
+
     public function getPath(): string
     {
-        return ($this->parent ? $this->parent->getPath() . '/' : '') . $this->slug;
+        return ($this->parent ? $this->parent->getPath().'/' : '').$this->slug;
     }
 
     public function getAddress(): string
     {
-        return ($this->parent ? $this->parent->getAddress() . ', ' : '') . $this->name;
+        return ($this->parent ? $this->parent->getAddress().', ' : '').$this->name;
     }
 
     public function parent(): BelongsTo
@@ -33,7 +34,7 @@ class Region extends Model
         return $query->whereNull('parent_id');
     }
 
-    public function children(): \Illuminate\Database\Eloquent\Relations\HasMany
+    public function children(): HasMany
     {
         return $this->hasMany(self::class, 'parent_id');
     }
@@ -43,11 +44,12 @@ class Region extends Model
         $result = [];
         $build = function (?int $parentId, int $depth) use (&$result, &$build) {
             foreach (self::where('parent_id', $parentId)->orderBy('name')->get() as $region) {
-                $result[] = ['id' => $region->id, 'name' => str_repeat('— ', $depth) . $region->name];
+                $result[] = ['id' => $region->id, 'name' => str_repeat('— ', $depth).$region->name];
                 $build($region->id, $depth + 1);
             }
         };
         $build(null, 0);
+
         return $result;
     }
 }

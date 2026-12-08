@@ -16,13 +16,13 @@ class IndexAdvertJob implements ShouldQueue
 
     public int $tries = 3;
 
-    public function __construct(public readonly int $advertId){}
+    public function __construct(public readonly int $advertId) {}
 
     public function handle(AdvertIndexer $indexer): void
     {
         $advert = Advert::query()->find($this->advertId);
 
-        if ($advert === null){
+        if ($advert === null) {
             return;
         }
         $indexer->index($advert);

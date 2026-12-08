@@ -22,6 +22,7 @@ class SmsRuClient
                 'phone' => $phone,
                 'message' => $message,
             ]);
+
             return true;
         }
 
@@ -38,6 +39,7 @@ class SmsRuClient
                     'phone' => $phone,
                     'response' => $response->json(),
                 ]);
+
                 return true;
             } else {
                 Log::warning('SMS sending failed', [
@@ -45,6 +47,7 @@ class SmsRuClient
                     'status' => $response->status(),
                     'body' => $response->body(),
                 ]);
+
                 return false;
             }
         } catch (\Exception $e) {
@@ -52,6 +55,7 @@ class SmsRuClient
                 'phone' => $phone,
                 'error' => $e->getMessage(),
             ]);
+
             return false;
         }
     }

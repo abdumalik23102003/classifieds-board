@@ -2,6 +2,7 @@
 
 use App\Models\User;
 use Illuminate\Support\Facades\Hash;
+use Laravel\Sanctum\Sanctum;
 
 test('a user can register and receives a token', function () {
     $response = $this->postJson(route('api.register'), [
@@ -56,7 +57,7 @@ test('the me endpoint requires a valid token', function () {
 
 test('the me endpoint returns the authenticated user', function () {
     $user = User::factory()->create();
-    \Laravel\Sanctum\Sanctum::actingAs($user);
+    Sanctum::actingAs($user);
 
     $this->getJson(route('api.user'))
         ->assertOk()

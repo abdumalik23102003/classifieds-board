@@ -20,11 +20,11 @@ class UsersController extends Controller
         }
 
         if ($value = $request->string('name')->toString()) {
-            $query->where('name', 'like', '%' . $value . '%');
+            $query->where('name', 'like', '%'.$value.'%');
         }
 
         if ($value = $request->string('email')->toString()) {
-            $query->where('email', 'like', '%' . $value . '%');
+            $query->where('email', 'like', '%'.$value.'%');
         }
 
         if ($value = $request->string('role')->toString()) {
@@ -60,6 +60,7 @@ class UsersController extends Controller
             $data['role'] = $request->validated('role');
         }
         $user->update($data);
+
         return redirect()->route('admin.users.index')->with('status', 'Foydalanuvchi yangilandi.');
     }
 

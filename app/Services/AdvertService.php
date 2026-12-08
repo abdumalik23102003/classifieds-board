@@ -23,6 +23,7 @@ class AdvertService
             ]);
 
             AdvertWasChanged::dispatch($advert, 'created');
+
             return $advert;
         });
     }
@@ -32,6 +33,7 @@ class AdvertService
         return DB::transaction(function () use ($advert, $data) {
             $advert->update($data);
             AdvertWasChanged::dispatch($advert, 'updated');
+
             return $advert;
         });
     }
@@ -55,6 +57,7 @@ class AdvertService
         return DB::transaction(function () use ($advert) {
             $advert->sendToModeration();
             AdvertWasChanged::dispatch($advert, 'updated');
+
             return $advert->fresh();
         });
     }
@@ -65,6 +68,7 @@ class AdvertService
             $advert->moderate($expiresAt);
             $advert->user->notify(new AdvertModerationApprovedNotification($advert));
             AdvertWasChanged::dispatch($advert, 'moderated');
+
             return $advert->fresh();
         });
     }
@@ -75,6 +79,7 @@ class AdvertService
             $advert->reject($reason);
             $advert->user->notify(new AdvertRejectedNotification($advert, $reason));
             AdvertWasChanged::dispatch($advert, 'updated');
+
             return $advert->fresh();
         });
     }
@@ -84,6 +89,7 @@ class AdvertService
         return DB::transaction(function () use ($advert) {
             $advert->close();
             AdvertWasChanged::dispatch($advert, 'updated');
+
             return $advert->fresh();
         });
     }
@@ -96,6 +102,7 @@ class AdvertService
             }
 
             AdvertWasChanged::dispatch($advert, 'deleted');
+
             return $advert->delete();
         });
     }

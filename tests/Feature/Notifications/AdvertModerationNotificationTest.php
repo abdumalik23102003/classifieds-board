@@ -1,16 +1,16 @@
 <?php
 
 use App\Models\Advert;
+use App\Models\Category;
 use App\Models\User;
 use App\Notifications\AdvertModerationApprovedNotification;
-use Carbon\Carbon;
 use Illuminate\Support\Facades\Notification;
 
 test('notification sent when advert approved from moderation', function () {
     Notification::fake();
 
     $user = User::factory()->create();
-    $cat = \App\Models\Category::factory()->create();
+    $cat = Category::factory()->create();
     $advert = Advert::factory()->for($user)->for($cat)->create([
         'status' => Advert::STATUS_MODERATION,
     ]);
@@ -27,7 +27,7 @@ test('notification contains advert details', function () {
     Notification::fake();
 
     $user = User::factory()->create();
-    $cat = \App\Models\Category::factory()->create();
+    $cat = Category::factory()->create();
     $advert = Advert::factory()->for($user)->for($cat)->create([
         'status' => Advert::STATUS_MODERATION,
         'title' => 'iPhone 15 Pro',
@@ -48,14 +48,14 @@ test('notification not sent if advert not in moderation', function () {
     Notification::fake();
 
     $user = User::factory()->create();
-    $cat = \App\Models\Category::factory()->create();
+    $cat = Category::factory()->create();
     $advert = Advert::factory()->for($user)->for($cat)->create([
         'status' => Advert::STATUS_DRAFT,
     ]);
 
     try {
         $advert->moderate(now()->addDays(30));
-    } catch (\DomainException $e) {
+    } catch (DomainException $e) {
         // Expected
     }
 

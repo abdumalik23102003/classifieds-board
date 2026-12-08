@@ -9,8 +9,10 @@ use Illuminate\Support\Facades\Storage;
 
 class Photo extends Model
 {
-    use  HasFactory;
+    use HasFactory;
+
     public $timestamps = false;
+
     protected $guarded = ['id'];
 
     protected $table = 'advert_photos';
@@ -22,7 +24,7 @@ class Photo extends Model
 
     public function getFileUrl(): string
     {
-        return asset('storage/' . $this->file);
+        return asset('storage/'.$this->file);
     }
 
     public static function deleteEmptyDirectories(string $path): void

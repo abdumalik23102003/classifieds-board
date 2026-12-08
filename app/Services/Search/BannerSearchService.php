@@ -13,6 +13,7 @@ use Illuminate\Support\Facades\Log;
 class BannerSearchService
 {
     private const INDEX = 'banners';
+
     private const PER_PAGE = 20;
 
     public function __construct(
@@ -55,6 +56,7 @@ class BannerSearchService
             );
         } catch (AuthenticationException|ClientResponseException|ServerResponseException $e) {
             Log::warning('Banner search error', ['error' => $e->getMessage()]);
+
             return new Paginator([], $perPage, $page);
         }
     }
@@ -86,14 +88,15 @@ class BannerSearchService
             return $response['aggregations'] ?? [];
         } catch (AuthenticationException|ClientResponseException|ServerResponseException $e) {
             Log::warning('Banner aggregations error', ['error' => $e->getMessage()]);
+
             return [];
         }
     }
 
     private function buildQuery(?string $query): array
     {
-        if (!$query) {
-            return ['match_all' => new \stdClass()];
+        if (! $query) {
+            return ['match_all' => new \stdClass];
         }
 
         return [

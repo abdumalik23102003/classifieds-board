@@ -17,9 +17,13 @@ class Advert extends Model
     use HasFactory;
 
     public const STATUS_DRAFT = 'draft';
+
     public const STATUS_MODERATION = 'moderation';
+
     public const STATUS_ACTIVE = 'active';
+
     public const STATUS_CLOSED = 'closed';
+
     protected $guarded = ['id'];
 
     protected function casts(): array
@@ -42,7 +46,7 @@ class Advert extends Model
 
     public function sendToModeration()
     {
-        if (!$this->isDraft()) {
+        if (! $this->isDraft()) {
             throw new \DomainException('Advert is not draft.');
         }
         if ($this->photos()->count() === 0) {
@@ -61,7 +65,7 @@ class Advert extends Model
             'published_at' => now(),
             'expires_at' => $date,
         ]);
-        
+
         // Send notification to user
         $this->user->notify(new AdvertModerationApprovedNotification($this));
     }
@@ -75,14 +79,14 @@ class Advert extends Model
             'status' => self::STATUS_DRAFT,
             'reject_reason' => $reason,
         ]);
-        
+
         // Send notification to user
         $this->user->notify(new AdvertRejectedNotification($this, $reason));
     }
 
     public function close(): void
     {
-        if (!$this->isActive()) {
+        if (! $this->isActive()) {
             throw new \DomainException('Advert is not active.');
         }
         $this->update(['status' => self::STATUS_CLOSED]);

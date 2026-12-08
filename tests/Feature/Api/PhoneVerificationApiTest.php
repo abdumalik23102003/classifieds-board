@@ -1,9 +1,9 @@
 <?php
 
 use App\Models\User;
-use Laravel\Sanctum\Sanctum;
 use App\Notifications\PhoneVerificationCodeNotification;
 use Illuminate\Support\Facades\Notification;
+use Laravel\Sanctum\Sanctum;
 
 test('user can request phone verification', function () {
     Notification::fake();

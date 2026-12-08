@@ -30,12 +30,13 @@ class AttributeRequest extends FormRequest
                 $fieldRules[] = 'max:255';
             }
 
-            if ($attribute->isSelect()){
+            if ($attribute->isSelect()) {
                 $fieldRules[] = Rule::in($attribute->variants);
             }
 
-            $rules['attributes.' . $attribute->id] = $fieldRules;
+            $rules['attributes.'.$attribute->id] = $fieldRules;
         }
+
         return $rules;
     }
 }

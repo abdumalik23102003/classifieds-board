@@ -1,5 +1,6 @@
 <?php
 
+use App\Models\Advert;
 use App\Models\Category;
 use App\Models\User;
 
@@ -61,7 +62,7 @@ test('a category cannot become its own descendants parent', function () {
 test('deleting a category that has adverts fails gracefully', function () {
     $moderator = User::factory()->moderator()->create();
     $category = Category::factory()->create();
-    \App\Models\Advert::factory()->for($category)->create();
+    Advert::factory()->for($category)->create();
 
     $this->actingAs($moderator)
         ->delete(route('admin.categories.destroy', $category))

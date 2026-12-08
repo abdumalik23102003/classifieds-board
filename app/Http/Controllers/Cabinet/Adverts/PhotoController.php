@@ -14,11 +14,12 @@ class PhotoController extends Controller
     public function store(PhotoRequest $request, Advert $advert): RedirectResponse
     {
         $this->authorize('update', $advert);
-        $path = $request->file('file')->store('adverts/' . \Illuminate\Support\now()->format('y/m/d'), 'public');
+        $path = $request->file('file')->store('adverts/'.\Illuminate\Support\now()->format('y/m/d'), 'public');
         $advert->photos()->create(['file' => $path]);
+
         return redirect()
             ->route('cabinet.adverts.edit', ['advert' => $advert])
-            ->with('status', "Rasm yuklandi.");
+            ->with('status', 'Rasm yuklandi.');
     }
 
     public function destroy(Advert $advert, Photo $photo): RedirectResponse
@@ -32,8 +33,6 @@ class PhotoController extends Controller
 
         return redirect()
             ->route('cabinet.adverts.edit', $advert)
-            ->with('status', "Rasm o`chirildi.");
+            ->with('status', 'Rasm o`chirildi.');
     }
-
-
 }

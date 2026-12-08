@@ -9,12 +9,15 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 class Attribute extends Model
 {
     use HasFactory;
-    
+
     public const TYPE_STRING = 'string';
+
     public const TYPE_INTEGER = 'integer';
+
     public const TYPE_FLOAT = 'float';
 
     public $timestamps = false;
+
     protected $guarded = ['id'];
 
     public function casts(): array

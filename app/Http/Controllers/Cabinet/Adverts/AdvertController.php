@@ -60,13 +60,14 @@ class AdvertController extends Controller
 
         return redirect()
             ->route('cabinet.adverts.edit', $advert)
-            ->with('status', "Saqlandi.");
+            ->with('status', 'Saqlandi.');
     }
 
     public function destroy(Advert $advert): RedirectResponse
     {
         $this->authorize('update', $advert);
         $advert->delete();
+
         return redirect()
             ->route('cabinet.adverts.index')
             ->with('status', "E'lon o`chirildi.");
@@ -84,6 +85,6 @@ class AdvertController extends Controller
 
         return redirect()
             ->route('cabinet.adverts.edit', $advert)
-            ->with('status', "Moderatsiyaga yuborildi.");
+            ->with('status', 'Moderatsiyaga yuborildi.');
     }
 }

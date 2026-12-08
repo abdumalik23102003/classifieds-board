@@ -15,7 +15,7 @@ class RemoveAdvertFromIndexJob implements ShouldQueue
 
     public int $tries = 3;
 
-    public function __construct(public readonly int $advertId){}
+    public function __construct(public readonly int $advertId) {}
 
     public function handle(AdvertIndexer $indexer): void
     {
