@@ -4,6 +4,7 @@ namespace App\Models;
 
 // use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Database\Factories\UserFactory;
+use DomainException;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Attributes\Hidden;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -87,7 +88,7 @@ class User extends Authenticatable
     public function activate(): void
     {
         if ($this->status !== self::STATUS_WAIT) {
-            throw new \DomainException('Only waiting users can be activated.');
+            throw new DomainException('Only waiting users can be activated.');
         }
 
         $this->update([
@@ -99,7 +100,7 @@ class User extends Authenticatable
     public function suspend(): void
     {
         if ($this->status === self::STATUS_DELETED) {
-            throw new \DomainException('Cannot suspend deleted user.');
+            throw new DomainException('Cannot suspend deleted user.');
         }
 
         $this->update(['status' => self::STATUS_SUSPENDED]);
@@ -108,7 +109,7 @@ class User extends Authenticatable
     public function unsuspend(): void
     {
         if ($this->status !== self::STATUS_SUSPENDED) {
-            throw new \DomainException('Only suspended users can be unsuspended.');
+            throw new DomainException('Only suspended users can be unsuspended.');
         }
 
         $this->update(['status' => self::STATUS_ACTIVE]);

@@ -3,6 +3,7 @@
 namespace App\Channels;
 
 use Illuminate\Notifications\Notification;
+use Illuminate\Support\Facades\Log;
 
 class SmsChannel
 {
@@ -16,13 +17,13 @@ class SmsChannel
 
         // In production, integrate with actual SMS provider (e.g., SmsRu, Twilio)
         if (config('app.env') === 'testing') {
-            \Illuminate\Support\Facades\Log::channel('testing')->info('SMS sent', [
+            Log::channel('testing')->info('SMS sent', [
                 'phone' => $notifiable->phone,
                 'message' => $message,
             ]);
         } else {
             // TODO: Implement real SMS sending
-            \Illuminate\Support\Facades\Log::info('SMS would be sent', [
+            Log::info('SMS would be sent', [
                 'phone' => $notifiable->phone,
                 'message' => $message,
             ]);

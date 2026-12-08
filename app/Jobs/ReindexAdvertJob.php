@@ -16,7 +16,8 @@ class ReindexAdvertJob implements ShouldQueue
 
     public function __construct(
         public int $advertId,
-        public string $action = 'updated', // updated, deleted
+        public string $action = 'updated',
+        // updated, deleted
     ) {
         $this->onQueue('default');
     }

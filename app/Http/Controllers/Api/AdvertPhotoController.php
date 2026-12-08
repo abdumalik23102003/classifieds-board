@@ -16,15 +16,6 @@ class AdvertPhotoController extends Controller
     #[OA\Post(
         path: '/api/adverts/{advert}/photos',
         summary: 'Upload advert photos',
-        tags: ['Adverts'],
-        parameters: [
-            new OA\Parameter(
-                name: 'advert',
-                in: 'path',
-                required: true,
-                schema: new OA\Schema(type: 'integer')
-            ),
-        ],
         requestBody: new OA\RequestBody(
             required: true,
             content: new OA\MediaType(
@@ -40,6 +31,15 @@ class AdvertPhotoController extends Controller
                 )
             )
         ),
+        tags: ['Adverts'],
+        parameters: [
+            new OA\Parameter(
+                name: 'advert',
+                in: 'path',
+                required: true,
+                schema: new OA\Schema(type: 'integer')
+            ),
+        ],
         responses: [
             new OA\Response(
                 response: 201,
@@ -58,7 +58,7 @@ class AdvertPhotoController extends Controller
         $photos = [];
         foreach ($request->file('photos', []) as $file) {
             $path = $file->store('adverts/' . now()->format('y/m/d'), 'public');
-            
+
             $photo = $advert->photos()->create(['file' => $path]);
             $photos[] = new PhotoResource($photo);
         }
@@ -106,7 +106,7 @@ class AdvertPhotoController extends Controller
 
         Storage::disk('public')->delete($photo->file);
         Photo::deleteEmptyDirectories($photo->file);
-        
+
         $photo->delete();
 
         return response()->json(status: 204);

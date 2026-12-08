@@ -9,6 +9,7 @@ use App\Notifications\AdvertModerationApprovedNotification;
 use App\Notifications\AdvertRejectedNotification;
 use Carbon\Carbon;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Storage;
 
 class AdvertService
 {
@@ -45,7 +46,7 @@ class AdvertService
     public function removePhoto(Advert $advert, int $photoId): void
     {
         $photo = $advert->photos()->findOrFail($photoId);
-        \Illuminate\Support\Facades\Storage::disk('public')->delete($photo->file);
+        Storage::disk('public')->delete($photo->file);
         $photo->delete();
     }
 
@@ -91,9 +92,9 @@ class AdvertService
     {
         return DB::transaction(function () use ($advert) {
             foreach ($advert->photos as $photo) {
-                \Illuminate\Support\Facades\Storage::disk('public')->delete($photo->file);
+                Storage::disk('public')->delete($photo->file);
             }
-            
+
             AdvertWasChanged::dispatch($advert, 'deleted');
             return $advert->delete();
         });

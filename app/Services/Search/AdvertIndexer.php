@@ -16,6 +16,7 @@ class AdvertIndexer
     {
         $this->client->deleteByQuery([
             'index' => 'adverts',
+            'conflicts' => 'proceed',
             'body' => [
                 'query' => ['match_all' => new \stdClass()],
             ],
@@ -25,7 +26,9 @@ class AdvertIndexer
     public function index(Advert $advert): void
     {
         $regions = [];
+
         $region = $advert->region;
+
         while ($region) {
             $regions[] = $region->id;
             $region = $region->parent;
@@ -41,13 +44,18 @@ class AdvertIndexer
                 'content' => $advert->content,
                 'price' => $advert->price,
                 'status' => $advert->status,
-                'categories' => [$advert->category_id, ...$advert->category->ancestorIds()],
+                'categories' => [
+                    $advert->category_id,
+                    ...$advert->category->ancestorIds(),
+                ],
                 'regions' => $regions ?: [0],
-                'values' => $advert->values->map(fn (Value $value) => [
-                    'attribute' => $value->attribute_id,
-                    'value_string' => (string) $value->value,
-                    'value_int' => (int) $value->value,
-                ])->all(),
+                'values' => $advert->values->map(
+                    fn (Value $value) => [
+                        'attribute' => $value->attribute_id,
+                        'value_string' => (string) $value->value,
+                        'value_int' => (int) $value->value,
+                    ]
+                )->all(),
             ],
         ]);
     }

@@ -2,13 +2,17 @@
 
 namespace App\Providers;
 
+use App\Channels\SmsChannel;
+use App\Channels\SmsRuChannel;
 use App\Models\Advert;
 use App\Models\Photo;
 use App\Observers\AdvertObserver;
 use App\Policies\PhotoPolicy;
+use App\Services\Sms\SmsRuClient;
 use Elastic\Elasticsearch\Client;
 use Elastic\Elasticsearch\ClientBuilder;
 use Illuminate\Support\Facades\Gate;
+use Illuminate\Support\Facades\Notification;
 use Illuminate\Support\ServiceProvider;
 
 class AppServiceProvider extends ServiceProvider
@@ -25,8 +29,8 @@ class AppServiceProvider extends ServiceProvider
         });
 
         // Register SmsRuClient
-        $this->app->singleton(\App\Services\Sms\SmsRuClient::class, function () {
-            return new \App\Services\Sms\SmsRuClient(
+        $this->app->singleton(SmsRuClient::class, function () {
+            return new SmsRuClient(
                 apiId: config('sms.sms_ru.api_id', ''),
                 from: config('sms.sms_ru.from', 'SMS'),
                 testMode: config('sms.sms_ru.test', false),
@@ -40,19 +44,19 @@ class AppServiceProvider extends ServiceProvider
     public function boot(): void
     {
         // Register SmsRu notification channel
-        \Illuminate\Support\Facades\Notification::extend('sms', function ($app) {
-            return new \App\Channels\SmsRuChannel(
-                $app->make(\App\Services\Sms\SmsRuClient::class)
+        Notification::extend('sms', function ($app) {
+            return new SmsRuChannel(
+                $app->make(SmsRuClient::class)
             );
         });
 
         // Register SMS notification channel (fallback)
-        \Illuminate\Support\Facades\Notification::extend('sms-mock', function ($app) {
-            return new \App\Channels\SmsChannel();
+        Notification::extend('sms-mock', function ($app) {
+            return new SmsChannel();
         });
 
         Gate::policy(Photo::class, PhotoPolicy::class);
-        
+
         Advert::observe(AdvertObserver::class);
     }
 }

@@ -5,7 +5,6 @@ namespace App\Http\Controllers\Cabinet\Adverts;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Cabinet\Adverts\AttributeRequest;
 use App\Models\Advert;
-use App\Models\Attribute;
 use Illuminate\Http\RedirectResponse;
 
 class AttributeController extends Controller

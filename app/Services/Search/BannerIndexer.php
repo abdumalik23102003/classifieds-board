@@ -6,21 +6,22 @@ use App\Models\Banner;
 use Elastic\Elasticsearch\Client;
 use Elastic\Elasticsearch\Exception\AuthenticationException;
 use Elastic\Elasticsearch\Exception\ClientResponseException;
+use Elastic\Elasticsearch\Exception\MissingParameterException;
 use Elastic\Elasticsearch\Exception\ServerResponseException;
 use Illuminate\Support\Facades\Log;
 
 class BannerIndexer
 {
-    private const INDEX = 'banners';
+    private const string INDEX = 'banners';
 
     public function __construct(
-        private Client $client,
+        private readonly Client $client,
     ) {}
 
     public function ensureIndex(): void
     {
         try {
-            if ($this->client->indices()->exists(index: self::INDEX)->asBool()) {
+            if ($this->client->indices()->exists(['index' => self::INDEX])->asBool()) {
                 return;
             }
 
@@ -84,6 +85,9 @@ class BannerIndexer
         }
     }
 
+    /**
+     * @throws MissingParameterException
+     */
     public function remove(int $bannerId): void
     {
         try {
@@ -98,11 +102,14 @@ class BannerIndexer
         }
     }
 
+    /**
+     * @throws MissingParameterException
+     */
     public function reindexAll(): void
     {
         try {
-            if ($this->client->indices()->exists(index: self::INDEX)->asBool()) {
-                $this->client->indices()->delete(index: self::INDEX);
+            if ($this->client->indices()->exists(['index' => self::INDEX])->asBool()) {
+                $this->client->indices()->delete(['index' => self::INDEX]);
             }
 
             $this->ensureIndex();

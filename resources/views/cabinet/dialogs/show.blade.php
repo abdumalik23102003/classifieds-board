@@ -1,10 +1,16 @@
 <x-app-layout>
     <x-slot name="header">
-        @php use Diglactic\Breadcrumbs\Breadcrumbs;$companion = $dialog->isOwner(auth()->id()) ? $dialog->client : $dialog->user; @endphp
+        @php
+            $companion = $dialog->isOwner(auth()->id())
+                ? $dialog->client
+                : $dialog->user;
+        @endphp
+
         <h2 class="font-semibold text-xl text-gray-800 dark:text-gray-200">
             {{ $dialog->advert->title }} — {{ $companion->name }}
         </h2>
     </x-slot>
+
     {{ Breadcrumbs::render('cabinet.dialogs.show', $dialog) }}
     <div class="py-12">
         <div class="max-w-3xl mx-auto sm:px-6 lg:px-8 space-y-4">
